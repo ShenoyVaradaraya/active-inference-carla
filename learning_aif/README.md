@@ -97,13 +97,13 @@ cd ~/CARLA/
 In a new terminal, navigate to the project directory and run:
 
 ```bash
-python main.py
+python3 main.py
 ```
 
 ### Command Line Arguments
 
 ```bash
-python main.py [OPTIONS]
+python3 main.py [OPTIONS]
 ```
 
 **Options:**
@@ -121,10 +121,10 @@ python main.py [OPTIONS]
 
 ```bash
 # Basic run with default settings
-python main.py
+python3 main.py
 
 # Run for 300 seconds with 101 states
-python main.py --duration 300 --num_states 101
+python3 main.py --duration 300 --num_states 101
 ```
 
 ## Understanding the Output

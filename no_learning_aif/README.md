@@ -97,13 +97,13 @@ cd ~/CARLA/
 In a new terminal, navigate to the project directory and run:
 
 ```bash
-python main.py
+python3 main.py
 ```
 
 ### Command Line Arguments
 
 ```bash
-python main.py [OPTIONS]
+python3 main.py [OPTIONS]
 ```
 
 **Options:**
@@ -121,16 +121,14 @@ python main.py [OPTIONS]
 
 ```bash
 # Basic run with default settings
-python main.py
+python3 main.py
 
-# Run with adaptive control enabled
-python main.py --adaptive
 
 # Run on Town01 for 300 seconds
-python main.py --scenario town01 --duration 300
+python3 main.py --scenario town01 --duration 300
 
 # Connect to remote CARLA server
-python main.py --host 192.168.1.100 --port 2000
+python3 main.py --host 192.168.1.100 --port 2000
 ```
 
 ## Understanding the Output
