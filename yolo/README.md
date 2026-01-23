@@ -104,7 +104,7 @@ names:
 #### Step 2: Train Model
 
 ```bash
-python 1767855605843_auto_label.py
+python3 auto_label.py
 ```
 
 **Training Configuration:**
@@ -118,6 +118,24 @@ python 1767855605843_auto_label.py
 - Metrics logged during training
 - Validation results after training
 
+#### Training Outputs and Generated Plots
+
+During training, YOLO automatically generates performance metrics and visualization plots.
+To generate these graphs, simply run:
+
+```bash
+python3 auto_label.py
+```
+
+All training curves and evaluation plots (e.g., loss curves, precision–recall curves, and
+mAP metrics) are saved to:
+
+```bash
+runs/obb/train*/
+```
+within the YOLO project directory. The specific training run number is automatically
+incremented for each experiment.
+
 #### Step 3: Run Inference
 
 The script automatically runs inference on a test image after training:
@@ -127,9 +145,6 @@ test_image = 'dataset/test/images/18_undistorted_png.rf.6f8fa322ba70575a11917736
 inference = model(test_image, conf=0.2, iou=0.35)
 ```
 
-**Inference Output:**
-- Detection results saved to `detections/test_image_inference_yolov8n_obb.jpg`
-- Inference timing metrics printed to console
 
 ### 2. Geographic Coordinate Transformation
 
@@ -146,7 +161,7 @@ Transform between pixel coordinates, lat/lon, and State Plane Coordinates.
 Monitor specific regions at intersections and detect when objects cross them.
 
 ```bash
-python highlight_crossing.py
+python3 highlight_crossing.py
 ```
 
 **Features:**
@@ -171,41 +186,6 @@ bottom = [(445,407), (454,537), (331,596), (263,471)]
 - Object center point (cx, cy) is calculated from bounding box
 - `cv2.pointPolygonTest()` checks if center is inside any polygon
 - If inside any zone, object is highlighted and labeled
-
-## Dataset Management
-
-### Switching Between Dataset Versions
-
-The project supports multiple dataset versions stored in `dataset_versions/`.
-
-
-
-## Model Weight Management
-
-### Available Weights
-
-The `weights/` directory contains all the weights of the models used.
-
-
-### Using Different Weights
-
-**For Training:**
-
-```python
-# In 1767855605843_auto_label.py
-model = YOLO('weights/yolo11n-obb.pt')  # Start from pre-trained
-# or
-model = YOLO('weights/best.pt')         # Continue training
-```
-
-**For Inference:**
-
-```python
-# In 1767855605844_highlight_crossing.py
-model = YOLO("weights/best.pt")         # Use your trained model
-# or
-model = YOLO("runs/obb/train26/weights/best.pt")  # Use specific run
-```
 
 ## Performance Optimization
 
