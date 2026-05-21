@@ -194,7 +194,7 @@ class HeadwayVisualization:
             f"Headway: {controller_output['relative_dist']:.2f}m", 
             True, self.colors['text'])
         target_text = small_font.render(
-            f"Target: {controller_output.get('target_headway', 15.0):.2f}m", 
+            f"Target: {controller_output.get('target_headway', 8.0):.2f}m", 
             True, self.colors['text'])
         error_text = small_font.render(
             f"Error: {controller_output['relative_dist'] - controller_output.get('target_headway', 15.0):.2f}m", 
@@ -317,7 +317,7 @@ class HeadwayVisualization:
         # Add compact labels
         current_label = small_font.render(f"{controller_output['relative_dist']:.1f}m", 
                                   True, self.colors['headway'])
-        target_label = small_font.render(f"Target: {controller_output.get('target_headway', 12.0)}m", 
+        target_label = small_font.render(f"Target: {controller_output.get('target_headway', 8.0)}m", 
                                   True, self.colors['target'])
         
         # Position labels more compactly

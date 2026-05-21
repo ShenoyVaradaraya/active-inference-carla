@@ -23,7 +23,7 @@ from pymdp.learning import (
 
 
 class AdaptiveHeadwayController:
-    def __init__(self, ego_vehicle, lead_vehicle, target_headway=15.0, 
+    def __init__(self, ego_vehicle, lead_vehicle, target_headway=8.0, 
                  adaptive=True, time_step=0.05, policy_len=1, num_states=51):
         """
         Initialize the adaptive headway controller for CARLA

@@ -72,6 +72,11 @@ def main():
         default=51,
         type=int,
         help='Number of states for discretization (default: 51)')
+    argparser.add_argument(
+        '--lead_behavior',
+        default='constant',
+        choices=['constant', 'stop_and_go'],
+        help='Lead vehicle speed behavior (default: constant)')
     
     args = argparser.parse_args()
     
@@ -106,7 +111,7 @@ def main():
         # Set fixed random seed for Traffic Manager to ensure consistent behavior
         # This makes lead vehicle behavior identical across all state configurations
         traffic_manager.set_random_device_seed(42)
-        random.seed(42)  # Also set Python random seed for consistency
+        random.seed(52)  # Also set Python random seed for consistency
         
         # Create blueprints for vehicles
         blueprint_library = world.get_blueprint_library()
@@ -181,6 +186,10 @@ def main():
         # Set up spectator to follow vehicles
         spectator = world.get_spectator()
         
+        # Lead vehicle behavior state
+        lead_target_vel = 5.0
+        lead_behavior_step = 0
+
         # Main simulation loop
         steps = 0
         max_steps = args.duration / SECONDS_PER_STEP
@@ -215,12 +224,21 @@ def main():
             lead_speed = lead_vehicle.get_velocity()
             lead_speed = math.sqrt(lead_speed.x**2 + lead_speed.y**2 + lead_speed.z**2)
             forward_vector = lead_vehicle.get_transform().get_forward_vector()
-            velocity = min(lead_speed, 5.0)
+            if args.lead_behavior == 'constant':
+                lead_target_vel = 5.0
+            elif args.lead_behavior == 'stop_and_go':
+                # 15 s cruise at 5 m/s, then sudden stop for 5 s, repeat
+                cycle = int(20.0 / SECONDS_PER_STEP)
+                phase = lead_behavior_step % cycle
+                if phase < int(15.0 / SECONDS_PER_STEP):
+                    lead_target_vel = 5.0
+                else:
+                    lead_target_vel = 0.0
+            lead_behavior_step += 1
             lead_vehicle.set_target_velocity(carla.Vector3D(
-                forward_vector.x * velocity,
-                forward_vector.y * velocity,
-                forward_vector.z * velocity))
-            #lead_controller.step()
+                forward_vector.x * lead_target_vel,
+                forward_vector.y * lead_target_vel,
+                forward_vector.z * lead_target_vel))
             
             # Measure computation time for AIF controller
             computation_start = time.perf_counter()

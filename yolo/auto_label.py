@@ -6,10 +6,13 @@ import time
 
 # Train YOLOv8n-obb model
 print("Loading YOLOv11n-obb model...")
-model = YOLO('weights/yolo11n-obb.pt')  # Load model
+model = YOLO('weights/yolov8n-obb.pt')  # Load model
+
+print(model.args)
 print("Starting training...")
 results = model.train(data='dataset/data.yaml', epochs=100, imgsz=640, device='cuda')  # Train model
 print("Training completed!")
+print(results.args)
 metrics = model.val()  # Validate model
 print("Validation completed!")
 
